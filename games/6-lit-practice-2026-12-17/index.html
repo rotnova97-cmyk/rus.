@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Две детали, два поворота</title>
+<style>
+:root{--bg:#181b35;--panel:#252943;--accent:#ffce93;--ink:#fbf7ee;--muted:#cddadd;--line:#fff3;--btn:#072226;font-family:system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 73% 12%,#443858,transparent 54%),var(--bg)}
+button,a{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+button:disabled{cursor:not-allowed;opacity:.52}button:hover:not(:disabled){filter:brightness(1.13)}
+.shell{max-width:1400px;margin:auto;min-height:100vh;min-height:100dvh;padding:clamp(10px,2.5vw,34px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(9px,1.6vh,18px)}
+.bar,.foot,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px}.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(.68rem,1.35vw,.95rem);color:var(--accent)}
+.track{display:flex;gap:5px}.dot{display:block;width:clamp(12px,3.1vw,31px);height:5px;background:#fff3;border-radius:20px}.dot.done{background:var(--accent)}
+.frame{min-width:0;align-self:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.68fr);gap:clamp(16px,4vw,60px);align-items:center}
+.frame.play{grid-template-columns:minmax(0,.83fr) minmax(0,1fr);gap:clamp(10px,2.4vw,28px)}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(11px,2.3vw,29px);box-shadow:0 14px 45px #0003}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,6vw,5rem);line-height:1.01;letter-spacing:-.044em;margin:.17em 0 .3em}h2{font-size:clamp(1.12rem,2.65vw,2.2rem);line-height:1.14;margin:.25em 0 .44em}
+p{font-size:clamp(.96rem,1.8vw,1.45rem);line-height:1.38}.intro{color:var(--muted);margin:0 0 .75em}
+.meta,.note,.foot{font-size:clamp(.69rem,1.2vw,.94rem);color:var(--muted);line-height:1.25}.meta{margin:.8em 0}.note{margin:.55em 0}
+.primary,.secondary,.opt,.tab{border-radius:12px;border:1px solid var(--line);padding:.53em .8em;font-weight:750;font-size:clamp(.9rem,1.65vw,1.27rem);min-height:40px}
+.primary{background:var(--accent);color:var(--btn);border-color:transparent}.secondary,.opt,.tab{background:#ffffff0a}.opt{text-align:left;line-height:1.23}.options{display:grid;gap:clamp(5px,.85vh,10px);margin-bottom:10px}
+.art{display:block;width:100%;height:auto;color:var(--accent);max-height:36vh}.evidence .art{max-height:clamp(62px,15vh,145px);margin-bottom:.28em}.art .motion{transform-box:fill-box;transform-origin:center;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{to{transform:translateY(-5px) rotate(4deg)}}.panel{animation:appear .24s ease-out}@keyframes appear{from{opacity:.5;transform:translateY(4px)}}
+.tabs{display:flex;gap:7px;margin:.4em 0 .6em}.tab{font-size:.92rem;padding:.36em .64em;min-height:34px}.fragment{margin-top:.4em}.kind{font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+textarea{width:100%;font:inherit;font-size:clamp(.96rem,1.8vw,1.3rem);min-height:57px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#0003;color:inherit;padding:.46em .62em;margin:.35em 0 .4em}
+.feedback{border-left:4px solid var(--accent);padding:.15em 0 .15em .7em;margin:0 0 .85em}.feedback b{display:block;color:var(--accent);margin-bottom:.32em}.source{color:var(--accent);text-underline-offset:3px}.result{margin:.8em 0}.result p+p{margin-top:.4em}.wide{grid-column:1/-1;max-width:850px}
+@media(max-width:690px){.shell{gap:8px}.frame,.frame.play{grid-template-columns:1fr;gap:8px}.frame:not(.play)>.art{grid-row:1;max-height:23vh}.evidence .art{max-height:68px}.panel{border-radius:15px}.foot{line-height:1.13}.fragment{font-size:.95rem}.frame.play h2{font-size:1.18rem}.opt{min-height:39px}.meta{margin:.6em 0}}
+@media(max-height:560px) and (min-width:691px){.shell{padding:9px 20px}.evidence .art{max-height:60px}.panel{padding:10px 17px}}
+@media(max-height:680px) and (max-width:690px){.evidence .art{display:none}.shell{padding:8px}.panel{padding:9px}.opt{padding:.30em .55em;min-height:34px}.foot{font-size:.66rem}.frame.play h2{font-size:1.04rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="bar"><span class="eyebrow">Литература · 6 класс</span><div id="track" class="track" aria-hidden="true"></div></header>
+<main id="screen"></main>
+<footer class="foot"><span>Тренировка к СОЧ · не оценивание</span><span>Материал подготовлен с помощью ИИ</span></footer>
+</div>
+<noscript>Включите JavaScript, чтобы пройти игру.</noscript>
+<script>
+const G={"slug":"6-lit-practice-2026-12-17","grade":6,"title":"Две детали, два поворота","file":"6-klass-dve-detali.html","goal":"Объясняй, как деталь меняет ход событий или помогает понять героя.","summary":"В одном эпизоде вещь запускает событие, в другом выбор вещи раскрывает героя. В обоих случаях назови деталь и объясни её роль.","caption":["А · Н. Гоголь","Б · Э. Т. А. Гофман"],"intro":"Два коротких пересказа: «Ночь перед Рождеством» и «Щелкунчик и Мышиный король».","source":["Чёрт спрятал украденный месяц в маленькую сумку. Она зацепилась в печке и раскрылась. Месяц вылетел через трубу. Снова стало светло, метель стихла, и на улице запели колядующие.","Перед битвой Клерхен предложила Щелкунчику блестящий пояс. Вместо него он выбрал простую ленту, которой Мари перевязала его рану. Он поцеловал её и надел на руку."],"links":["https://ru.wikisource.org/wiki/Ночь_перед_Рождеством_(Гоголь)","https://ru.wikisource.org/wiki/Щелкунчик_и_Мышиный_король_(Гофман;_Соколовский)"],"tasks":[{"refs":[0],"q":"Что сделало возвращение месяца возможным?","opts":["Колядующие запели.","Метель стихла.","Сумка зацепилась и раскрылась."],"ok":2,"f":"Сумка раскрылась, и месяц смог вылететь. Свет и прекращение метели описаны уже после этого."},{"refs":[1],"q":"Что лучше всего показывает, что Щелкунчик ценит заботу Мари?","opts":["Он выбирает и целует её ленту.","Клерхен предлагает ему пояс.","Он собирается идти в битву."],"ok":0,"f":"Щелкунчик выбирает не блестящее украшение, а ленту, которой Мари перевязала его рану."},{"refs":[0],"q":"Если бы сумка не раскрылась, что в этой сцене не произошло бы? Назови причину и одно последствие.","hint":"Построй ответ так: «Сумка не раскрылась бы, поэтому…»","f":"Пример: месяц не вылетел бы через трубу, и в этот момент улица не осветилась бы."},{"refs":[0,1],"q":"Какая деталь меняет события, а какая помогает понять героя? Объясни разницу.","hint":"Назови обе вещи и объясни, что произошло из-за одной и о чём говорит выбор другой.","f":"Пример: раскрытая сумка возвращает месяц на небо. Выбор ленты вместо пояса показывает, что Щелкунчику дорога забота Мари."}]};
+const screen=document.getElementById('screen'),track=document.getElementById('track');
+const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value)e.textContent=value;return e};
+let i=0,choice=-1,answers=[],first={},checked={},analyses=0,view=0,feedback=false;
+const drawings=[
+['<path d="M0 117Q70 84 156 117T340 111V150H0Z" fill="#285b4d"/><path d="M163 148q20-25 19-40-2-25 15-26" fill="none" stroke="#bd9169" stroke-width="16"/><g class="motion" stroke="currentColor" stroke-width="4" fill="#95cf81"><path d="M134 118V61M134 87Q92 85 94 51Q133 51 134 87M135 73Q137 37 170 37Q176 64 135 73"/></g><path d="M219 116l44-17" stroke="#f1d0a0" stroke-width="6" stroke-linecap="round"/>','<path d="M0 113q80-32 175 9t165-8V150H0Z" fill="#285b4d"/><g stroke="#dab78d" stroke-linecap="round" stroke-width="7"><path d="M221 49v76m57-89v91m-57-68 57-8m-57 43 57-8m-55 32 54-65"/></g><g class="motion" fill="#d79a6d"><path d="M71 112v20h6l2-19h18l8 19h6l-3-29 15-26-11-12-9 18-17 8-24 1-14 10 11 9z"/><path d="M111 75l-9-23q16 3 19 14l8-13q5 17-5 25z"/><circle cx="121" cy="72" r="1.7" fill="#132a25"/></g>'],
+['<path d="M0 125q75-32 151 0t189-5v30H0Z" fill="#697caa"/><path d="M63 127V96l40-30 41 30v31z" fill="#344365"/><path d="M124 85V64h12v30" fill="#925b66"/><path d="M82 103h14v13H82z" fill="#ffc986"/><path d="M194 26l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="currentColor"/><g class="motion"><path d="M253 18a36 36 0 1 0 32 51c-35 12-52-22-32-51Z" fill="currentColor"/></g><circle cx="302" cy="44" r="2" fill="#fff"/><circle cx="160" cy="42" r="2" fill="#fff"/>','<circle cx="172" cy="75" r="58" fill="#413054"/><path d="M92 114q47-31 137-26" fill="none" stroke="#e0a2b2" stroke-width="24" stroke-linecap="round"/><g class="motion" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"><path d="M171 75c-53-59-69-14-30-7 45 13 86-45 64-42-30 3-38 37-36 49l19 45m-18-44-33 42"/></g><path d="M235 45l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f1cba1"/>']];
+function art(k){const d=make('div','art');d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 340 150" width="100%" style="display:block;height:100%;max-height:inherit;border-radius:16px" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="150" fill="#ffffff09"/>'+drawings[G.grade===7?0:1][k]+'</svg>';return d}
+function btn(label,fn,cls='primary'){const b=make('button',cls,label);b.type='button';b.addEventListener('click',fn);return b}
+function paintTrack(n){track.replaceChildren(...G.tasks.map((_,j)=>make('span',j<n?'dot done':'dot')))}
+function paintFrame(content,c='frame'){const e=make('div',c);e.append(...content);screen.replaceChildren(e)}
+function heading(tag,label){const h=make(tag,'',label);h.tabIndex=-1;return h}
+function start(move=false){i=0;choice=-1;answers=[];first={};checked={};analyses=0;view=0;feedback=false;paintTrack(0);const panel=make('div','panel');const h=heading('h1',G.title);panel.append(make('p','eyebrow','Читательский маршрут · 5–7 минут'),h,make('p','intro',G.goal),make('p','meta',G.intro+' Два выбора и два коротких устных ответа.'),btn('Начать игру',()=>render(true)));paintFrame([panel,art(0)]);if(move)h.focus()}
+function passage(q){const aside=make('section','panel evidence');aside.setAttribute('aria-label','Текст задания');const k=q.refs.includes(view)?view:q.refs[0];aside.append(art(k));
+if(q.refs.length>1){const tabs=make('div','tabs');for(const n of q.refs){const b=btn(G.caption[n],()=>{view=n;render(false);document.getElementById('fragment-tab-'+n).focus()},'tab');b.id='fragment-tab-'+n;b.setAttribute('aria-pressed',String(n===k));tabs.append(b)}aside.append(tabs)}else aside.append(make('p','kind',G.caption[k]));
+aside.append(make('p','fragment',G.source[k]));return aside}
+function render(move){paintTrack(i+1);const q=G.tasks[i];const panel=make('section','panel');const mark=make('p','kind','Шаг '+(i+1)+' из '+G.tasks.length+' · '+(q.opts?'Выбор':'Анализ'));const h=heading('h2',q.q);panel.append(mark,h);
+if(feedback){const box=make('div','feedback');box.setAttribute('role','status');let label=q.opts?(choice===q.ok?'Верно':'Не совсем'):'Сверь с примером';box.append(make('b','',label),make('p','',q.f));if(!q.opts)box.append(make('p','note','Другой ответ подходит, если он точен и опирается на текст.'));panel.append(box);
+const controls=make('div','actions');if(q.opts&&choice!==q.ok)controls.append(btn('Попробовать ещё',()=>{choice=-1;feedback=false;render(true)},'secondary'));controls.append(btn(i===G.tasks.length-1?'Итог':'Дальше',()=>{if(++i===G.tasks.length)finish();else{choice=-1;view=0;feedback=false;render(true)}}));panel.append(controls);
+}else if(q.opts){const opt=make('div','options'), verify=btn('Проверить',()=>{if(choice<0)return;if(first[i]===undefined)first[i]=choice===q.ok;if(choice===q.ok)checked[i]=1;feedback=true;render(true)});verify.disabled=choice<0;const bs=q.opts.map((s,j)=>{const b=btn(s,()=>{choice=j;verify.disabled=false;bs.forEach((c,n)=>c.setAttribute('aria-pressed',String(j===n)))},'opt');b.setAttribute('aria-pressed',String(choice===j));return b});opt.append(...bs);panel.append(opt,verify);
+}else{const input=make('textarea','');input.setAttribute('aria-label','Черновик ответа (необязательно)');input.setAttribute('placeholder','Можно ответить устно');input.maxLength=500;input.rows=2;input.value=answers[i]||'';input.addEventListener('input',()=>answers[i]=input.value);panel.append(make('p','note',q.hint),input,btn('Сверить после ответа',()=>{analyses++;feedback=true;render(true)}));}
+paintFrame([passage(q),panel],'frame play');if(move)h.focus()}
+function finish(){paintTrack(G.tasks.length);const h=heading('h1','Маршрут пройден!'),panel=make('section','panel wide'),res=make('div','result');
+res.append(make('p','','Верных ответов с первой попытки: '+Object.values(first).filter(Boolean).length+' из '+G.tasks.filter(q=>q.opts).length+'.'),make('p','','Открытые задания сверены с примерами: '+analyses+'. Они не оцениваются автоматически.'),make('p','intro',G.summary));panel.append(make('p','eyebrow','Итог тренировки'),h,res,btn('Пройти ещё раз',()=>start(true)));
+if(G.links){const s=make('p','meta','Тексты произведений: ');G.links.forEach((url,n)=>{const a=make('a','source',G.caption[n].slice(4));a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(n)s.append(' · ');s.append(a)});panel.append(s)}
+paintFrame([panel]);h.focus()}
+start();
+</script>
+</body>
+</html>
