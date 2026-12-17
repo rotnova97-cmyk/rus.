@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Бюро языковых улик</title>
+<style>
+:root{--bg:#132438;--panel:#21394d;--accent:#f9d88a;--ink:#fbf7ee;--muted:#cddadd;--line:#fff3;--btn:#072226;font-family:system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 73% 12%,#33566c,transparent 54%),var(--bg)}
+button,a{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+button:disabled{cursor:not-allowed;opacity:.52}button:hover:not(:disabled){filter:brightness(1.13)}
+.shell{max-width:1400px;margin:auto;min-height:100vh;min-height:100dvh;padding:clamp(10px,2.5vw,34px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(9px,1.6vh,18px)}
+.bar,.foot,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px}.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(.68rem,1.35vw,.95rem);color:var(--accent)}
+.track{display:flex;gap:5px}.dot{display:block;width:clamp(12px,3.1vw,31px);height:5px;background:#fff3;border-radius:20px}.dot.done{background:var(--accent)}
+.frame{min-width:0;align-self:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.68fr);gap:clamp(16px,4vw,60px);align-items:center}
+.frame.play{grid-template-columns:minmax(0,.83fr) minmax(0,1fr);gap:clamp(10px,2.4vw,28px)}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(11px,2.3vw,29px);box-shadow:0 14px 45px #0003}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,6vw,5rem);line-height:1.01;letter-spacing:-.044em;margin:.17em 0 .3em}h2{font-size:clamp(1.12rem,2.65vw,2.2rem);line-height:1.14;margin:.25em 0 .44em}
+p{font-size:clamp(.96rem,1.8vw,1.45rem);line-height:1.38}.intro{color:var(--muted);margin:0 0 .75em}
+.meta,.note,.foot{font-size:clamp(.69rem,1.2vw,.94rem);color:var(--muted);line-height:1.25}.meta{margin:.8em 0}.note{margin:.55em 0}
+.primary,.secondary,.opt,.tab{border-radius:12px;border:1px solid var(--line);padding:.53em .8em;font-weight:750;font-size:clamp(.9rem,1.65vw,1.27rem);min-height:40px}
+.primary{background:var(--accent);color:var(--btn);border-color:transparent}.secondary,.opt,.tab{background:#ffffff0a}.opt{text-align:left;line-height:1.23}.options{display:grid;gap:clamp(5px,.85vh,10px);margin-bottom:10px}
+.art{display:block;width:100%;height:auto;color:var(--accent);max-height:36vh}.evidence .art{max-height:clamp(62px,15vh,145px);margin-bottom:.28em}.art .motion{transform-box:fill-box;transform-origin:center;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{to{transform:translateY(-5px) rotate(4deg)}}.panel{animation:appear .24s ease-out}@keyframes appear{from{opacity:.5;transform:translateY(4px)}}
+.tabs{display:flex;gap:7px;margin:.4em 0 .6em}.tab{font-size:.92rem;padding:.36em .64em;min-height:34px}.fragment{margin-top:.4em}.kind{font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+textarea{width:100%;font:inherit;font-size:clamp(.96rem,1.8vw,1.3rem);min-height:57px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#0003;color:inherit;padding:.46em .62em;margin:.35em 0 .4em}
+.feedback{border-left:4px solid var(--accent);padding:.15em 0 .15em .7em;margin:0 0 .85em}.feedback b{display:block;color:var(--accent);margin-bottom:.32em}.source{color:var(--accent);text-underline-offset:3px}.result{margin:.8em 0}.result p+p{margin-top:.4em}.wide{grid-column:1/-1;max-width:850px}
+@media(max-width:690px){.shell{gap:8px}.frame,.frame.play{grid-template-columns:1fr;gap:8px}.frame:not(.play)>.art{grid-row:1;max-height:23vh}.evidence .art{max-height:68px}.panel{border-radius:15px}.foot{line-height:1.13}.fragment{font-size:.95rem}.frame.play h2{font-size:1.18rem}.opt{min-height:39px}.meta{margin:.6em 0}}
+@media(max-height:560px) and (min-width:691px){.shell{padding:9px 20px}.evidence .art{max-height:60px}.panel{padding:10px 17px}}
+@media(max-height:680px) and (max-width:690px){.evidence .art{display:none}.shell{padding:8px}.panel{padding:9px}.opt{padding:.30em .55em;min-height:34px}.foot{font-size:.66rem}.frame.play h2{font-size:1.04rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="bar"><span class="eyebrow">Русский язык · 7 класс</span><div id="track" class="track" aria-hidden="true"></div></header>
+<main id="screen"></main>
+<footer class="foot"><span>Тренировка к СОЧ · не оценивание</span><span>Материал подготовлен с помощью ИИ</span></footer>
+</div>
+<noscript>Включите JavaScript, чтобы пройти игру.</noscript>
+<script>
+const G={"grade":7,"title":"Бюро языковых улик","goal":"Распознавай предлоги, союзы и частицы. Доказывай свой выбор.","intro":"Пять быстрых улик и два задания, где нужно объяснить ответ.","summary":"Предлог связывает форму слова с другим словом. Союз соединяет однородные члены или части сложного предложения. Частица добавляет оттенок, отрицание или помогает образовать форму.","caption":["А · Наблюдение","Б · Наблюдение","В · Наблюдение","Г · Наблюдение","Д · Наблюдение","Е · Наблюдение","Ж · Наблюдение"],"source":["В течении ручья заметили тихий водоворот.","Проблеснуло солнце, и снег на крыше заблестел.","Даже на тропинке остались следы.","Мы свернули в лес, потому что на открытой тропе дул сильный ветер.","Несмотря на ветер, мы продолжили путь.","В течение ночи лёд окреп.","Только утром мы заметили следы."],"tasks":[{"refs":[0],"q":"Как объяснить написание «в течении»?","opts":["Это предлог со значением времени.","Это существительное «течение» с предлогом «в».","Это союз, связывающий части предложения."],"ok":1,"f":"Речь идёт о движении воды. Можно вставить слово: «в быстром течении ручья»."},{"refs":[1],"q":"Что соединяет союз «и» в этом предложении?","opts":["Слова «солнце» и «снег».","Подлежащее и сказуемое.","Две части с основами «солнце проблеснуло» и «снег заблестел»."],"ok":2,"f":"У каждой части своя грамматическая основа. «И» здесь сочинительный союз."},{"refs":[2],"q":"Какую роль играет «даже»?","opts":["Усиливает оттенок неожиданности.","Отрицает то, что следы остались.","Связывает две части сложного предложения."],"ok":0,"f":"«Даже» выделяет неожиданное место, где остались следы. Без частицы сам факт не меняется."},{"refs":[3],"q":"К какому разряду относится союз «потому что»?","opts":["К сочинительным соединительным.","К подчинительным причинным.","К подчинительным временным."],"ok":1,"f":"Часть после союза отвечает на вопрос «почему мы свернули?»."},{"refs":[4],"q":"Что такое «несмотря на» в этом предложении?","opts":["Деепричастие с частицей «не».","Подчинительный союз.","Производный предлог со значением уступки."],"ok":2,"f":"Можно заменить на «вопреки ветру». В производном предлоге «несмотря на» слово «несмотря» пишется слитно."},{"refs":[5,0],"q":"Почему в одном примере «в течение», а в другом «в течении»?","hint":"Переключи примеры. Назови часть речи и приведи способ проверки для каждого.","f":"Пример: «в течение ночи» значит «на протяжении ночи»: это предлог на -е. «В течении ручья» обозначает движение воды: это существительное с предлогом, можно сказать «в быстром течении»."},{"refs":[6,2],"q":"Убери «только» и «даже». Что останется фактом, а какой оттенок исчезнет?","hint":"Переключи примеры. Для каждого назови факт и то, на чём частица делает акцент.","f":"Пример: следы заметили утром, но пропало ограничение «не раньше». Следы остались на тропинке, но исчез оттенок неожиданности."}]};
+const screen=document.getElementById('screen'),track=document.getElementById('track');
+const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value)e.textContent=value;return e};
+let i=0,choice=-1,answers=[],first={},checked={},analyses=0,view=0,feedback=false;
+const drawings=[["<path d=\"M0 110l70-34 53 25 48-22 50 22 53-20 66 27v42H0z\" fill=\"#224c62\"/><path d=\"M0 130q70-24 140-5t200 0\" fill=\"none\" stroke=\"#5ca9cc\" stroke-width=\"4\"/><g class=\"motion\"><circle cx=\"153\" cy=\"64\" r=\"42\" fill=\"#f9d88a\" fill-opacity=\".17\" stroke=\"currentColor\" stroke-width=\"7\"/><path d=\"M185 93l38 35\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"11\"/><path d=\"M127 61h52m-52 11h36\" stroke=\"#fff4d1\" stroke-linecap=\"round\" stroke-width=\"4\"/></g><path d=\"M255 44l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\" fill=\"currentColor\"/>","<path d=\"M0 122l58-35 55 16 63-28 71 33 41-29 52 25v46H0z\" fill=\"#224c62\"/><g class=\"motion\"><rect x=\"119\" y=\"24\" width=\"106\" height=\"100\" rx=\"10\" fill=\"#d4e8ee\"/><path d=\"M134 49h76m-76 17h55m-55 17h70m-70 17h40\" stroke=\"#264d61\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M217 91l42-42 10 10-42 42-13 3z\" fill=\"currentColor\"/></g><circle cx=\"96\" cy=\"53\" r=\"8\" fill=\"#fff2\"/>"]];
+function art(k){const d=make('div','art');d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 340 150" width="100%" style="display:block;height:100%;max-height:inherit;border-radius:16px" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="150" fill="#ffffff09"/>'+drawings[0][k%2]+'</svg>';return d}
+function btn(label,fn,cls='primary'){const b=make('button',cls,label);b.type='button';b.addEventListener('click',fn);return b}
+function paintTrack(n){track.replaceChildren(...G.tasks.map((_,j)=>make('span',j<n?'dot done':'dot')))}
+function paintFrame(content,c='frame'){const e=make('div',c);e.append(...content);screen.replaceChildren(e)}
+function heading(tag,label){const h=make(tag,'',label);h.tabIndex=-1;return h}
+function start(move=false){i=0;choice=-1;answers=[];first={};checked={};analyses=0;view=0;feedback=false;paintTrack(0);const panel=make('div','panel');const h=heading('h1',G.title);panel.append(make('p','eyebrow','Языковое расследование · 7–9 минут'),h,make('p','intro',G.goal),make('p','meta',G.intro),btn('Начать игру',()=>render(true)));paintFrame([panel,art(0)]);if(move)h.focus()}
+function passage(q){const aside=make('section','panel evidence');aside.setAttribute('aria-label','Пример для задания');const k=q.refs.includes(view)?view:q.refs[0];aside.append(art(k));
+if(q.refs.length>1){const tabs=make('div','tabs');for(const n of q.refs){const b=btn(G.caption[n],()=>{view=n;render(false);document.getElementById('fragment-tab-'+n).focus()},'tab');b.id='fragment-tab-'+n;b.setAttribute('aria-pressed',String(n===k));tabs.append(b)}aside.append(tabs)}else aside.append(make('p','kind',G.caption[k]));
+aside.append(make('p','fragment',G.source[k]));return aside}
+function render(move){paintTrack(i+1);const q=G.tasks[i];const panel=make('section','panel');const mark=make('p','kind','Шаг '+(i+1)+' из '+G.tasks.length+' · '+(q.opts?'Выбор':'Анализ'));const h=heading('h2',q.q);panel.append(mark,h);
+if(feedback){const box=make('div','feedback');box.setAttribute('role','status');let label=q.opts?(choice===q.ok?'Верно':'Не совсем'):'Сверь с примером';box.append(make('b','',label),make('p','',q.f));if(!q.opts)box.append(make('p','note','Другой ответ подходит, если он точен и опирается на текст.'));panel.append(box);
+const controls=make('div','actions');if(q.opts&&choice!==q.ok)controls.append(btn('Попробовать ещё',()=>{choice=-1;feedback=false;render(true)},'secondary'));controls.append(btn(i===G.tasks.length-1?'Итог':'Дальше',()=>{if(++i===G.tasks.length)finish();else{choice=-1;view=G.tasks[i].refs[0];feedback=false;render(true)}}));panel.append(controls);
+}else if(q.opts){const opt=make('div','options'), verify=btn('Проверить',()=>{if(choice<0)return;if(first[i]===undefined)first[i]=choice===q.ok;if(choice===q.ok)checked[i]=1;feedback=true;render(true)});verify.disabled=choice<0;const bs=q.opts.map((s,j)=>{const b=btn(s,()=>{choice=j;verify.disabled=false;bs.forEach((c,n)=>c.setAttribute('aria-pressed',String(j===n)))},'opt');b.setAttribute('aria-pressed',String(choice===j));return b});opt.append(...bs);panel.append(opt,verify);
+}else{const input=make('textarea','');input.setAttribute('aria-label','Черновик ответа (необязательно)');input.setAttribute('placeholder','Можно ответить устно');input.maxLength=500;input.rows=2;input.value=answers[i]||'';input.addEventListener('input',()=>answers[i]=input.value);panel.append(make('p','note',q.hint),input,btn('Сверить после ответа',()=>{analyses++;feedback=true;render(true)}));}
+paintFrame([passage(q),panel],'frame play');if(move)h.focus()}
+function finish(){paintTrack(G.tasks.length);const h=heading('h1','Маршрут пройден!'),panel=make('section','panel wide'),res=make('div','result');
+res.append(make('p','','Верных ответов с первой попытки: '+Object.values(first).filter(Boolean).length+' из '+G.tasks.filter(q=>q.opts).length+'.'),make('p','','Открытые задания сверены с примерами: '+analyses+'. Они не оцениваются автоматически.'),make('p','intro',G.summary));panel.append(make('p','eyebrow','Итог тренировки'),h,res,btn('Пройти ещё раз',()=>start(true)));
+if(G.links){const s=make('p','meta','Тексты произведений: ');G.links.forEach((url,n)=>{const a=make('a','source',G.caption[n].slice(4));a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(n)s.append(' · ');s.append(a)});panel.append(s)}
+paintFrame([panel]);h.focus()}
+start();
+</script>
+</body>
+</html>
