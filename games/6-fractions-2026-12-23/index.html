@@ -1,0 +1,61 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Полночь на четыре доли</title>
+<style>
+*{box-sizing:border-box} :root{font:clamp(16px,1.7vw,24px) system-ui,sans-serif;color:#17284a}body{display:grid;place-items:center;margin:0;min-height:100dvh;padding:clamp(8px,2vw,24px);background:var(--sky)}body.fruit{--sky:radial-gradient(ellipse at 10% 15%,#ea6997,#5b3093 56%,#231846);--paper:#ffedf8;--edge:#642674;--hot:#f3c8ff;--tint:#fcdeed;--spot:#ffdc87}body.snow{--sky:radial-gradient(ellipse at 80% 15%,#74e1ff,#2464be 57%,#17295f);--paper:#ebfbff;--edge:#1e548b;--hot:#9deaf7;--tint:#d3effe;--spot:#ffe88f}
+main{width:min(1200px,100%);background:var(--paper);border:2px solid var(--edge);box-shadow:0 20px 0 #0004,0 32px 60px #0003;border-radius:26px;padding:clamp(10px,2.15vw,28px)}header,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header{font-size:.78rem;font-weight:850;color:var(--edge)}h1{font-size:clamp(27px,4vw,55px);line-height:1.02;margin:.24em 0}h2{font-size:clamp(22px,3.15vw,42px);line-height:1.08;margin:.22em 0}p{margin:.33em 0;line-height:1.3}small{font-size:.7rem;color:#354465}button{font:700 .86rem/1.13 system-ui,sans-serif;color:#17284a;background:white;border:2px solid var(--edge);border-radius:11px;padding:.45em .7em;min-height:42px;cursor:pointer}button:focus-visible{outline:3px solid #1c2553;outline-offset:3px}.primary{background:var(--spot)}button:disabled{opacity:.55;cursor:default}.end{margin-left:auto}
+.grid{display:grid;gap:clamp(6px,1.2vw,16px);margin:.7em 0;grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.berry{position:relative;background:var(--color,var(--hot));border-radius:24px 24px 10px 10px;box-shadow:0 5px 0 #17284a38;min-height:clamp(92px,17vh,170px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center}.tile:hover,.berry:hover{transform:translateY(-2px)}.tile b{font-size:1.03rem}.tile svg{width:clamp(42px,6vw,84px);height:clamp(32px,4.5vw,62px)}.tile small{font-weight:800}.fruit .tile{border-radius:22px 6px 22px 6px}.snow .tile{border-radius:13px 36px 13px 36px}
+.tray{grid-template-columns:repeat(4,minmax(0,1fr));margin:.42em 0}.berry{background:#fff6db;min-height:clamp(78px,14vh,142px)}.berry[aria-pressed=true]{background:#edccff;box-shadow:inset 0 0 0 4px #9847aa}.berry svg{width:min(94px,95%);height:clamp(28px,4vw,54px)}.berry span{font-size:.68rem}.stats{font-weight:800;font-size:.91rem}
+.card,.feedback{background:white;border-radius:14px;border-left:5px solid var(--edge);padding:.45em .7em;margin:.38em 0}.feedback{background:var(--tint);font-size:.88rem}.feedback p{margin:.3em 0}.feedback strong{color:var(--edge)}.choices,.toolrow{display:flex;gap:7px;flex-wrap:wrap;margin:.45em 0}.chosen{background:var(--hot);box-shadow:inset 0 0 0 1px var(--edge)}footer{justify-content:flex-start;border-top:1px solid var(--edge);padding-top:.47em;margin-top:.55em}.pin{animation:pop .22s ease-out both}@keyframes pop{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.pin{animation:none}.tile:hover,.berry:hover{transform:none}}
+@media(max-width:550px){.choices button{padding:.34em .48em;font-size:.8rem}.berry{border-radius:11px;min-height:65px;padding:3px}.berry span{font-size:.61rem}.tile{min-height:86px;padding:.4em}.tile small{font-size:.64rem}}@media(max-height:650px) and (min-width:551px){main{padding:12px 20px}h1{font-size:38px}h2{font-size:30px}.tile,.berry{min-height:85px}.feedback p{margin:.17em 0}}
+</style></head><body class="fruit"><main><header><span>Русский язык · 6 класс · 5–7 минут</span><span id="status" aria-live="polite"></span></header><section id="view"></section><footer id="nav"></footer></main><script>
+'use strict';
+const $=id=>document.getElementById(id),view=$('view'),nav=$('nav');
+const e=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x};
+function b(box,txt,fn,cls){const x=e('button',txt,cls);x.type='button';x.onclick=fn;box.append(x);return x}
+function line(box,t,cls){const x=e('p',t,cls);box.append(x);return x}
+function icon(box,art){const x=document.createElementNS('http://www.w3.org/2000/svg','svg');x.setAttribute('viewBox','0 0 82 55');x.setAttribute('aria-hidden','true');x.innerHTML=art;box.append(x)}
+function tile(box,name,detail,color,art,fn){const t=b(box,'',fn,'tile');t.style.setProperty('--color',color);icon(t,art);t.append(e('b',name),e('small',detail));return t}
+function hint(label,msg,criteria){const h=e('div','','feedback pin');h.setAttribute('role','status');h.append(e('strong',label));line(h,msg);if(criteria){line(h,'Самопроверка: '+criteria);h.append(e('small','20 секунд: уточните одну фразу своего объяснения.'));}view.append(h)}
+function start(title,focus){view.replaceChildren();nav.replaceChildren();const h=e(screen==='home'?'h1':'h2',title);h.tabIndex=-1;view.append(h);if(focus)h.focus({preventScroll:true});}
+function credit(){view.append(e('small','Задания и иллюстрации подготовлены с помощью ИИ.'))}
+const title='Полночь на четыре доли';
+const grapes='<path d="M41 20c0-10 10-14 18-13-2 8-9 13-18 13" fill="#478455"/><circle cx="29" cy="29" r="10" fill="#8345b3"/><circle cx="53" cy="29" r="10" fill="#9e52c0"/><circle cx="41" cy="44" r="10" fill="#703497"/>';
+const sign='<path d="M11 10h43l16 16v22H11z" fill="#fff2ad" stroke="#81466c" stroke-width="3"/><path d="M23 23h22m-22 11h34" stroke="#81466c" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="26" r="3" fill="#81466c"/>';
+const q=[
+{prompt:'На … листа уже появился узор.',opts:['три четвёртых','трёх четвёртых','трём четвёртым'],key:1,why:'На трёх четвёртых листа. В предложном падеже: «на чём?». Меняются три → трёх, четвёртых сохраняет то же написание.'},
+{prompt:'Мы закончили работу над … рисунка.',opts:['тремя четвёртыми','тремя четвёртых','трёх четвёртых'],key:0,why:'Над тремя четвёртыми рисунка. В творительном падеже меняются обе формы: три → тремя, четвёртых → четвёртыми.'}
+];
+let screen='home',sel=new Set(),shown=false,pick=[null,null],item=0,seenTray=false,explain=false;
+function go(s){screen=s;render(true)}
+function reset(){sel=new Set();shown=false;pick=[null,null];item=0;seenTray=false;explain=false;go('home')}
+function render(focus=false){
+ const forms=pick.filter((n,j)=>n===q[j].key).length;
+ $('status').textContent='Формы найдены: '+forms+' / 2';
+ start({home:title,tray:'Соберите три четвёртых',forms:'Напишите подпись',summary:'Итог'}[screen],focus);
+ if(screen==='home'){
+  line(view,'На праздничном подносе 12 ягод. Выберите ячейку: сначала можно собрать дробь или сразу открыть подписи.');
+  const grid=e('div','','grid');view.append(grid);
+  tile(grid,'Поднос','Собрать дробь','#f5c8ff',grapes,()=>go('tray'));tile(grid,'Подписи','Просклонять дробь','#ffd596',sign,()=>go('forms'));
+  credit();b(nav,'Короткий итог',()=>go('summary'),'primary');
+ }else if(screen==='tray'){
+  line(view,'Отметьте любые 3 из 4 равных групп. Сколько ягод в них? Почему дробь можно назвать «три четвёртых»?');
+  const grid=e('div','','grid tray');view.append(grid);
+  for(let j=0;j<4;j++){const x=b(grid,'',()=>{if(sel.has(j))sel.delete(j);else sel.add(j);shown=false;render();view.querySelectorAll('.berry')[j].focus({preventScroll:true})},'berry');icon(x,grapes);x.append(e('span','Группа '+(j+1)),e('span',sel.has(j)?'✓ Выбрана':'Выбрать'));x.setAttribute('aria-pressed',String(sel.has(j)));}
+  const s=line(view,'Группы: '+sel.size+' из 4 · Ягоды: '+sel.size*3+' из 12','stats');s.setAttribute('role','status');
+  if(shown)hint('Один поднос, две записи','9/12 = 3/4. Девять ягод занимают три из четырёх равных групп: поэтому знаменатель сокращённой дроби — 4.','названы четыре равные группы и объяснено, почему взяли три.');
+  else {const show=b(nav,'Показать объяснение',()=>{seenTray=true;shown=true;render(true)},'primary');show.disabled=sel.size!==3;}
+ }else if(screen==='forms'){
+  const tabs=e('div','','toolrow');view.append(tabs);['На листе','Над рисунком'].forEach((x,j)=>{const k=b(tabs,x,()=>{item=j;render();view.querySelectorAll('.toolrow button')[j].focus({preventScroll:true})},j===item?'chosen':'');k.setAttribute('aria-pressed',String(j===item))});
+  const z=q[item];line(view,'Подставьте форму числительного «три четвёртых».','stats');line(view,z.prompt,'card');
+  const c=e('div','','choices');view.append(c);z.opts.forEach((x,n)=>b(c,x,()=>{pick[item]=n;explain=false;render(true)},pick[item]===n?'chosen':''));
+  if(pick[item]!==null)hint(pick[item]===z.key?'Верно':'Попробуйте ещё раз',z.why);
+  if(!explain)b(nav,'Сравнить формы',()=>{explain=true;render(true)});
+  else hint('Что меняется?','Сравните «на трёх четвёртых» и «над тремя четвёртыми». При склонении меняются обе части дробного числительного по своим моделям; отдельные формы могут совпадать по написанию.','названы падежи и показано изменение обеих частей при переходе от «на» к «над».');
+ }else{
+  line(view,'Верных форм: '+forms+' из 2. '+(seenTray?'Модель дроби разобрана.':'К модели дроби можно вернуться.'),'card');
+  line(view,'Знаменатель показывает, на сколько равных частей разделили целое. Например: три четвёртых → на трёх четвёртых → над тремя четвёртыми.');
+ }
+ if(screen!=='home')b(nav,'К ячейкам',()=>go('home'));b(nav,'Сначала',reset,'end');
+}
+render();
+
+</script></body></html>
