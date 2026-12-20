@@ -1,0 +1,58 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Диспетчерская зимней тропы</title>
+<style>
+*{box-sizing:border-box} :root{font:clamp(16px,1.7vw,24px) system-ui,sans-serif;color:#17284a}body{display:grid;place-items:center;margin:0;min-height:100dvh;padding:clamp(8px,2vw,24px);background:var(--sky)}body.fruit{--sky:radial-gradient(ellipse at 10% 15%,#ea6997,#5b3093 56%,#231846);--paper:#ffedf8;--edge:#642674;--hot:#f3c8ff;--tint:#fcdeed;--spot:#ffdc87}body.snow{--sky:radial-gradient(ellipse at 80% 15%,#74e1ff,#2464be 57%,#17295f);--paper:#ebfbff;--edge:#1e548b;--hot:#9deaf7;--tint:#d3effe;--spot:#ffe88f}
+main{width:min(1200px,100%);background:var(--paper);border:2px solid var(--edge);box-shadow:0 20px 0 #0004,0 32px 60px #0003;border-radius:26px;padding:clamp(10px,2.15vw,28px)}header,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header{font-size:.78rem;font-weight:850;color:var(--edge)}h1{font-size:clamp(27px,4vw,55px);line-height:1.02;margin:.24em 0}h2{font-size:clamp(22px,3.15vw,42px);line-height:1.08;margin:.22em 0}p{margin:.33em 0;line-height:1.3}small{font-size:.7rem;color:#354465}button{font:700 .86rem/1.13 system-ui,sans-serif;color:#17284a;background:white;border:2px solid var(--edge);border-radius:11px;padding:.45em .7em;min-height:42px;cursor:pointer}button:focus-visible{outline:3px solid #1c2553;outline-offset:3px}.primary{background:var(--spot)}button:disabled{opacity:.55;cursor:default}.end{margin-left:auto}
+.grid{display:grid;gap:clamp(6px,1.2vw,16px);margin:.7em 0;grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.berry{position:relative;background:var(--color,var(--hot));border-radius:24px 24px 10px 10px;box-shadow:0 5px 0 #17284a38;min-height:clamp(92px,17vh,170px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center}.tile:hover,.berry:hover{transform:translateY(-2px)}.tile b{font-size:1.03rem}.tile svg{width:clamp(42px,6vw,84px);height:clamp(32px,4.5vw,62px)}.tile small{font-weight:800}.fruit .tile{border-radius:22px 6px 22px 6px}.snow .tile{border-radius:13px 36px 13px 36px}
+.tray{grid-template-columns:repeat(4,minmax(0,1fr));margin:.42em 0}.berry{background:#fff6db;min-height:clamp(78px,14vh,142px)}.berry[aria-pressed=true]{background:#edccff;box-shadow:inset 0 0 0 4px #9847aa}.berry svg{width:min(94px,95%);height:clamp(28px,4vw,54px)}.berry span{font-size:.68rem}.stats{font-weight:800;font-size:.91rem}
+.card,.feedback{background:white;border-radius:14px;border-left:5px solid var(--edge);padding:.45em .7em;margin:.38em 0}.feedback{background:var(--tint);font-size:.88rem}.feedback p{margin:.3em 0}.feedback strong{color:var(--edge)}.choices,.toolrow{display:flex;gap:7px;flex-wrap:wrap;margin:.45em 0}.chosen{background:var(--hot);box-shadow:inset 0 0 0 1px var(--edge)}footer{justify-content:flex-start;border-top:1px solid var(--edge);padding-top:.47em;margin-top:.55em}.pin{animation:pop .22s ease-out both}@keyframes pop{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.pin{animation:none}.tile:hover,.berry:hover{transform:none}}
+@media(max-width:550px){.choices button{padding:.34em .48em;font-size:.8rem}.berry{border-radius:11px;min-height:65px;padding:3px}.berry span{font-size:.61rem}.tile{min-height:86px;padding:.4em}.tile small{font-size:.64rem}}@media(max-height:650px) and (min-width:551px){main{padding:12px 20px}h1{font-size:38px}h2{font-size:30px}.tile,.berry{min-height:85px}.feedback p{margin:.17em 0}}
+</style></head><body class="snow"><main><header><span>Русский язык · 7 класс · 5–7 минут</span><span id="status" aria-live="polite"></span></header><section id="view"></section><footer id="nav"></footer></main><script>
+'use strict';
+const $=id=>document.getElementById(id),view=$('view'),nav=$('nav');
+const e=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x};
+function b(box,txt,fn,cls){const x=e('button',txt,cls);x.type='button';x.onclick=fn;box.append(x);return x}
+function line(box,t,cls){const x=e('p',t,cls);box.append(x);return x}
+function icon(box,art){const x=document.createElementNS('http://www.w3.org/2000/svg','svg');x.setAttribute('viewBox','0 0 82 55');x.setAttribute('aria-hidden','true');x.innerHTML=art;box.append(x)}
+function tile(box,name,detail,color,art,fn){const t=b(box,'',fn,'tile');t.style.setProperty('--color',color);icon(t,art);t.append(e('b',name),e('small',detail));return t}
+function hint(label,msg,criteria){const h=e('div','','feedback pin');h.setAttribute('role','status');h.append(e('strong',label));line(h,msg);if(criteria){line(h,'Самопроверка: '+criteria);h.append(e('small','20 секунд: уточните одну фразу своего объяснения.'));}view.append(h)}
+function start(title,focus){view.replaceChildren();nav.replaceChildren();const h=e(screen==='home'?'h1':'h2',title);h.tabIndex=-1;view.append(h);if(focus)h.focus({preventScroll:true});}
+function credit(){view.append(e('small','Задания и иллюстрации подготовлены с помощью ИИ.'))}
+const title='Диспетчерская зимней тропы';
+const path='<path d="M5 48 24 13l11 15L49 6l28 42z" fill="#d9f7fc" stroke="#2e5b88" stroke-width="3"/><path d="M12 51c18-8 50 0 42-11s-19-6-18-11" fill="none" stroke="#6c65aa" stroke-width="3" stroke-dasharray="4 4"/><circle cx="65" cy="12" r="6" fill="#f8be4b"/>';
+const sign='<path d="M41 11v41" stroke="#162e61" stroke-width="4"/><path d="M12 11h46l13 11-13 11H12z" fill="#fff0ae" stroke="#2a456b" stroke-width="3"/><path d="M22 22h28" stroke="#2a456b" stroke-width="3" stroke-linecap="round"/>';
+const q=[
+[{text:'Снег кружился и оседал.',opts:['Оставить как есть','Поставить запятую перед «и»'],key:0,reason:'Снег кружился и оседал → одно подлежащее «снег», два однородных сказуемых → перед одиночным «и» запятой нет.'},{text:'Снег кружился и перила белели.',opts:['Оставить как есть','Поставить запятую перед «и»'],key:1,reason:'Снег кружился, и перила белели → две основы: «снег кружился», «перила белели» → здесь запятая разделяет части сложного предложения.'}],
+[{text:'На карте отмечена (не)расчищенная тропа.',opts:['нерасчищенная','не расчищенная'],key:0,reason:'Нерасчищенная тропа → полное причастие без поясняющих слов, противопоставления или других условий раздельного написания → в этом примере слитно.'},{text:'На карте отмечена (не)расчищенная дворником тропа.',opts:['нерасчищенная дворником','не расчищенная дворником'],key:1,reason:'Не расчищенная дворником тропа → появилось указание на исполнителя: «дворником» → с этим зависимым словом «не» пишется раздельно.'}]
+];
+let screen='home',mode=[0,0],pick=[[null,null],[null,null]],explain=[false,false];
+function go(s){screen=s;render(true)}
+function reset(){mode=[0,0];pick=[[null,null],[null,null]];explain=[false,false];go('home')}
+function render(focus=false){
+ const done=pick.flatMap((row,i)=>row.map((n,j)=>n===q[i][j].key)).filter(Boolean).length;
+ $('status').textContent='Решения: '+done+' / 4';
+ start({home:title,path:'Пульт «Две дороги»',sign:'Мастерская дорожных знаков',summary:'Короткий вывод'}[screen],focus);
+ if(screen==='home'){
+  line(view,'Проверьте две зимние сводки: переключите предложение в диспетчерской, затем добавьте исполнителя на табличку.');
+  const g=e('div','','grid');view.append(g);
+  tile(g,'Две дороги','Союз «и» и запятая','#acebf9',path,()=>go('path'));tile(g,'Дорожные знаки','НЕ с причастиями','#ffe2a2',sign,()=>go('sign'));
+  credit();b(nav,'Короткий вывод',()=>go('summary'),'primary');
+ }else if(screen==='summary'){
+  line(view,'Союз И: сначала найдите грамматические основы. Однородные сказуемые с одиночным «и» в нашем примере не разделены запятой. Во втором примере запятая нужна между частями сложного предложения.','card');
+  line(view,'НЕ: «нерасчищенная тропа» → «не расчищенная дворником тропа». В короткой сводке «Тропа не расчищена» — краткое причастие, «не» пишется раздельно.','card');
+  line(view,'Можно вернуться и проверить оба изменения.');
+ }else{
+  const i=screen==='path'?0:1,j=mode[i],z=q[i][j];
+  line(view,i===0?'Проверьте запятую перед «и». Объясните свой выбор.':'Выберите написание «не». Объясните, что меняет слово «дворником».');
+  const tools=e('div','','toolrow');view.append(tools);
+  const sw=b(tools,i===0?(j?'Вернуть «и оседал»':'Заменить «и оседал» на «и перила белели»'):(j?'Убрать «дворником»':'Добавить «дворником»'),()=>{mode[i]=1-j;explain[i]=false;render();view.querySelector('.toolrow button').focus({preventScroll:true})},'primary');
+  sw.setAttribute('aria-pressed',String(Boolean(j)));line(view,z.text,'card pin');
+  const c=e('div','','choices');view.append(c);z.opts.forEach((x,n)=>b(c,x,()=>{pick[i][j]=n;render(true)},pick[i][j]===n?'chosen':''));
+  if(pick[i][j]!==null)hint(pick[i][j]===z.key?'Верно':'Проверьте решение ещё раз',z.reason);
+  if(explain[i])hint('Модель объяснения',i===0?'В первой строке снег и кружился, и оседал. Во второй появилось отдельное подлежащее «перила» со сказуемым «белели». Поэтому запятая нужна только во второй строке.':'В первой строке у полного причастия нет поясняющего слова. Во второй указано, кто должен был расчистить тропу: «дворником», и «не» пишется отдельно.',i===0?'названы основы обеих строк; объяснена запятая.':'названо слово «дворником»; объяснено раздельное написание.');
+  else b(nav,'Сопоставить две строки',()=>{explain[i]=true;render(true)});
+ }
+ if(screen!=='home')b(nav,'К ячейкам',()=>go('home'));b(nav,'Сначала',reset,'end');
+}
+render();
+
+</script></body></html>
