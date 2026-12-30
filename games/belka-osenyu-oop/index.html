@@ -11,7 +11,7 @@
 <p>Проверяем понимание текста, а не произношение. Меняем способ ответа, не учебную цель. Не вводим в ИИ имена и данные детей.</p>
 <pre id="prompt">Сделай карточку к заданию «Белка осенью» для ученика, которому трудно отвечать вслух. Текст: «Осенью белка собирает орехи и семена. Часть запасов она прячет под корнями деревьев. Зимой, когда труднее найти корм, белка возвращается к своим запасам». Сохрани этот текст и три вопроса: что белка собирает, где прячет часть запасов, зачем делает запасы. Для первого вопроса предложи короткий письменный ответ, для второго — короткий письменный ответ, для третьего — письменное объяснение. Рядом с каждым полем нужна кнопка, которая читает введённый ответ вслух по-русски с помощью синтеза речи браузера и не записывает голос. Ключ вынеси отдельно. Не требуй ответа перед классом.</pre>
 <div class="buttons"><button id="copy" type="button">Скопировать запрос</button><a class="go" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Открыть ChatGPT</a></div><output id="copied" aria-live="polite"></output>
-</details><footer>Подготовлено с помощью ИИ. Озвучивание использует голос устройства. Кнопка 🎙 ничего не записывает.</footer></main><script>
+</details><footer>Подготовлено с помощью ИИ. Озвучивание работает только с русским голосом, установленным на устройстве. Кнопка 🎙 ничего не записывает.</footer></main><script>
 const $=id=>document.getElementById(id);$('tasks').addEventListener('submit',e=>{
 e.preventDefault();const words=$('one').value.toLowerCase().replaceAll('ё','е').match(/[а-я]+/g)||[];
 const v=$('two').value.trim().toLowerCase(); const correctPlace=/корн(?:и|ями|ей|ях)\s+(?:у\s+)?дерев/.test(v);
@@ -38,8 +38,9 @@ document.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()
  if(!voice||typeof SpeechSynthesisUtterance==='undefined'){voiceStatus.textContent='В этом браузере нет озвучивания. Открой страницу в Safari или Chrome.';return}
  const list=voice.getVoices();
  const ru=list.find(x=>x.localService&&/^ru(?:[-_]|$)/i.test(x.lang));
- if(list.length&&!ru){voiceStatus.textContent='На устройстве нет доступного русского голоса. Добавь русский голос в настройках речи устройства и открой страницу снова.';return}
- const u=new SpeechSynthesisUtterance(v);if(ru)u.voice=ru;u.lang='ru-RU';u.rate=.86;
+ if(!list.length){voiceStatus.textContent='Голоса ещё не доступны. Нажми через несколько секунд. Если звука всё равно нет, проверь настройки речи на устройстве.';return}
+ if(!ru){voiceStatus.textContent='На устройстве нет доступного русского голоса. Добавь русский голос в настройках речи устройства и открой страницу снова.';return}
+ const u=new SpeechSynthesisUtterance(v);u.voice=ru;u.lang='ru-RU';u.rate=.86;
  spoken=u;activeButton=b;b.setAttribute('aria-pressed','true');voiceStatus.textContent='Читаю ответ…';
  const done=(message)=>{if(spoken!==u)return;spoken=null;activeButton=null;b.removeAttribute('aria-pressed');voiceStatus.textContent=message;};
  u.onend=()=>done('');u.onerror=()=>done('Не удалось озвучить. Проверь звук и наличие русского голоса на устройстве.');
