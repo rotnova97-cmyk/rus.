@@ -1,25 +1,49 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Белка осенью · Читаем и отвечаем</title><style>
 *{box-sizing:border-box}body{margin:0;background:#fff8eb;color:#322519;font:18px/1.45 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:18px}header{display:flex;gap:16px;align-items:center;margin-bottom:14px}header svg{width:78px;min-width:70px;height:68px}h1{font-size:clamp(27px,4vw,42px);margin:0;line-height:1.1}p{margin:.55em 0}h2{font-size:1.12em;margin:0 0 9px}small{font-size:.85em}.grid{display:grid;grid-template-columns:1fr 1.32fr;gap:14px}.box{background:#fff;border:1px solid #dcc3a2;border-radius:17px;padding:16px}.story{background:#f0f0d7;font-size:1.14em}.story p{margin:.75em 0}.line{margin:0 0 11px}label{display:block}.rad{display:flex;gap:5px;flex-wrap:wrap}.rad label{cursor:pointer;padding:3px 5px;background:#f4eeee;border-radius:7px}input[type=text],textarea{border:1px solid #7a7265;border-radius:7px;padding:8px;width:100%;font:inherit;color:inherit;background:white}textarea{min-height:62px}.buttons{display:flex;gap:8px;flex-wrap:wrap}button,a.go{font:inherit;border:1px solid #5e471f;border-radius:10px;padding:.4em .75em;background:#fbdb91;color:#33291b;cursor:pointer;text-decoration:none}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #326438;outline-offset:2px}output{display:block;white-space:pre-line;background:#f5f2df;border-radius:9px;margin-top:9px;padding:7px}output:empty{display:none}details{margin-top:14px}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;font:inherit;background:#fff4db;padding:10px;border-radius:8px}footer{font-size:13px;margin-top:9px}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:12px}}
-</style></head><body><main>
-<header><svg viewBox="0 0 94 78" aria-hidden="true"><path d="M48 61C2 64 1 26 15 13 29 0 50 15 37 28 28 37 24 53 48 49" fill="#b85b36"/><ellipse cx="55" cy="54" rx="22" ry="18" fill="#c66c42"/><ellipse cx="65" cy="39" rx="17" ry="14" fill="#dd8e59"/><path d="M56 32 57 13 68 30M71 30 76 16 80 33" fill="#a45131"/><ellipse cx="67" cy="55" rx="7" ry="11" fill="#f4c999"/><circle cx="72" cy="37" r="2.7" fill="#2b1a10"/><ellipse cx="86" cy="63" rx="5" ry="8" fill="#8d4d31"/><path d="M81 59q5-6 10 0" stroke="#5e3928" stroke-width="3" fill="none"/><path d="M7 72h82" stroke="#8c9454" stroke-width="3" stroke-linecap="round"/></svg><div><h1>Белка осенью</h1><p>Прочитай про себя. Ответь письменно. Микрофон не нужен.</p></div></header>
+.inputrow{display:flex;gap:8px;align-items:stretch}.inputrow input,.inputrow textarea{min-width:0;flex:auto}.say{white-space:nowrap;font-size:.82em;min-width:110px}.say[aria-pressed=true]{background:#ddedc8}.inputrow textarea{min-height:58px}#voice-status:not(:empty){margin:0 0 .5em}@media(max-width:360px){.say{min-width:45px}.say span{display:none}}</style></head><body><main>
+<header><svg viewBox="0 0 94 78" aria-hidden="true"><path d="M48 61C2 64 1 26 15 13 29 0 50 15 37 28 28 37 24 53 48 49" fill="#b85b36"/><ellipse cx="55" cy="54" rx="22" ry="18" fill="#c66c42"/><ellipse cx="65" cy="39" rx="17" ry="14" fill="#dd8e59"/><path d="M56 32 57 13 68 30M71 30 76 16 80 33" fill="#a45131"/><ellipse cx="67" cy="55" rx="7" ry="11" fill="#f4c999"/><circle cx="72" cy="37" r="2.7" fill="#2b1a10"/><ellipse cx="86" cy="63" rx="5" ry="8" fill="#8d4d31"/><path d="M81 59q5-6 10 0" stroke="#5e3928" stroke-width="3" fill="none"/><path d="M7 72h82" stroke="#8c9454" stroke-width="3" stroke-linecap="round"/></svg><div><h1>Белка осенью</h1><p>Прочитай текст. Напечатай ответ и нажми 🎙, чтобы его услышать.</p></div></header>
 <div class="grid"><section class="box story" aria-labelledby="text"><h2 id="text">Текст</h2><p>Осенью белка собирает орехи и семена. Часть запасов она прячет под корнями деревьев. Зимой, когда труднее найти корм, белка возвращается к своим запасам.</p></section>
-<form id="tasks" class="box"><h2>Три вопроса по тексту</h2><label class="line">1. Что белка собирает осенью? Напиши два слова.<input type="text" id="one" autocomplete="off"></label>
-<div class="line" role="group" aria-labelledby="two"><div id="two">2. Где белка прячет часть запасов?</div><div class="rad"><label><input type="radio" name="place" value="grass">В траве</label><label><input type="radio" name="place" value="root">Под корнями деревьев</label><label><input type="radio" name="place" value="branch">На ветках</label></div></div>
-<label class="line">3. Зачем белка делает запасы? Продолжи фразу: «Белка делает запасы, потому что зимой…»<textarea id="three"></textarea></label>
-<div class="buttons"><button type="submit">Проверить</button><button type="reset">Начать заново</button></div><output id="result" aria-live="polite"></output></form></div>
+<form id="tasks" class="box"><h2>Три вопроса по тексту</h2><div class="line"><label for="one">1. Что белка собирает осенью?</label><div class="inputrow"><input type="text" id="one" autocomplete="off"><button type="button" class="say" data-say="one" aria-label="Озвучить ответ 1">🎙 <span>Озвучить</span></button></div></div>
+<div class="line"><label for="two">2. Где белка прячет часть запасов?</label><div class="inputrow"><input type="text" id="two" autocomplete="off"><button type="button" class="say" data-say="two" aria-label="Озвучить ответ 2">🎙 <span>Озвучить</span></button></div></div>
+<div class="line"><label for="three">3. Зачем белка делает запасы?</label><div class="inputrow"><textarea id="three" rows="2"></textarea><button type="button" class="say" data-say="three" aria-label="Озвучить ответ 3">🎙 <span>Озвучить</span></button></div></div>
+<output id="voice-status" aria-live="polite"></output><div class="buttons"><button type="submit">Проверить</button><button type="reset">Начать заново</button></div><output id="result" aria-live="polite"></output></form></div>
 <details class="box"><summary>Учителям: как сделать такую адаптацию с ИИ</summary>
 <p>Проверяем понимание текста, а не произношение. Меняем способ ответа, не учебную цель. Не вводим в ИИ имена и данные детей.</p>
-<pre id="prompt">Сделай карточку к заданию «Белка осенью» для ученика, которому трудно отвечать вслух. Текст: «Осенью белка собирает орехи и семена. Часть запасов она прячет под корнями деревьев. Зимой, когда труднее найти корм, белка возвращается к своим запасам». Сохрани этот текст и три вопроса: что белка собирает, где прячет часть запасов, зачем делает запасы. Для первого вопроса предложи короткий письменный ответ, для второго — выбор из трёх вариантов, для третьего — начало фразы без готового объяснения. Ключ вынеси отдельно. Не требуй ответа перед классом.</pre>
+<pre id="prompt">Сделай карточку к заданию «Белка осенью» для ученика, которому трудно отвечать вслух. Текст: «Осенью белка собирает орехи и семена. Часть запасов она прячет под корнями деревьев. Зимой, когда труднее найти корм, белка возвращается к своим запасам». Сохрани этот текст и три вопроса: что белка собирает, где прячет часть запасов, зачем делает запасы. Для первого вопроса предложи короткий письменный ответ, для второго — короткий письменный ответ, для третьего — письменное объяснение. Рядом с каждым полем нужна кнопка, которая читает введённый ответ вслух по-русски с помощью синтеза речи браузера и не записывает голос. Ключ вынеси отдельно. Не требуй ответа перед классом.</pre>
 <div class="buttons"><button id="copy" type="button">Скопировать запрос</button><a class="go" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Открыть ChatGPT</a></div><output id="copied" aria-live="polite"></output>
-</details><footer>Подготовлено с помощью ИИ. Ответы никуда не отправляются.</footer></main><script>
+</details><footer>Подготовлено с помощью ИИ. Озвучивание использует голос устройства. Кнопка 🎙 ничего не записывает.</footer></main><script>
 const $=id=>document.getElementById(id);$('tasks').addEventListener('submit',e=>{
 e.preventDefault();const words=$('one').value.toLowerCase().replaceAll('ё','е').match(/[а-я]+/g)||[];
-const v=document.querySelector('input[name=place]:checked')?.value;
+const v=$('two').value.trim().toLowerCase(); const correctPlace=/корн(?:и|ями|ей|ях)\s+(?:у\s+)?дерев/.test(v);
 const a=words.length===0?'1. Напиши два слова.':words.includes('орехи')&&words.includes('семена')?'1. Верно.':'1. Перечитай первое предложение: там названы два вида корма.';
-const b=!v?'2. Отметь один вариант.':v==='root'?'2. Верно.':'2. Перечитай второе предложение и попробуй ещё раз.';
+const b=!v?'2. Напиши, где белка прячет запасы.':correctPlace?'2. Верно.':'2. Перечитай второе предложение и попробуй ещё раз.';
 const c=$('three').value.trim()?'3. Проверь себя: ты объяснил, почему запасы нужны именно зимой? Ответ можно показать учителю.':'3. Допиши фразу своими словами.';
 $('result').textContent=[a,b,c].join('\n');
 });
 $('tasks').addEventListener('reset',()=>$('result').textContent='');
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);$('copied').textContent='Запрос скопирован. Вставьте его в ChatGPT.'}catch{$('copied').textContent='Выделите текст запроса выше и скопируйте его вручную.'}};
+
+const voice=window.speechSynthesis;
+let spoken,activeButton;
+voice?.getVoices();
+const voiceStatus=$('voice-status');
+function stopVoice(){
+ spoken=null;if(activeButton)activeButton.removeAttribute('aria-pressed');activeButton=null;voice?.cancel();
+}
+document.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{
+ if(activeButton===b){stopVoice();voiceStatus.textContent='';return}
+ stopVoice();
+ const v=$(b.dataset.say).value.trim();
+ if(!v){voiceStatus.textContent='Сначала напечатай ответ.';$(b.dataset.say).focus();return}
+ if(!voice||typeof SpeechSynthesisUtterance==='undefined'){voiceStatus.textContent='В этом браузере нет озвучивания. Открой страницу в Safari или Chrome.';return}
+ const list=voice.getVoices();
+ const ru=list.find(x=>x.localService&&/^ru(?:[-_]|$)/i.test(x.lang));
+ if(list.length&&!ru){voiceStatus.textContent='На устройстве нет доступного русского голоса. Добавь русский голос в настройках речи устройства и открой страницу снова.';return}
+ const u=new SpeechSynthesisUtterance(v);if(ru)u.voice=ru;u.lang='ru-RU';u.rate=.86;
+ spoken=u;activeButton=b;b.setAttribute('aria-pressed','true');voiceStatus.textContent='Читаю ответ…';
+ const done=(message)=>{if(spoken!==u)return;spoken=null;activeButton=null;b.removeAttribute('aria-pressed');voiceStatus.textContent=message;};
+ u.onend=()=>done('');u.onerror=()=>done('Не удалось озвучить. Проверь звук и наличие русского голоса на устройстве.');
+ try{voice.speak(u)}catch{done('Озвучивание недоступно в этом браузере.')}
+}));
+$('tasks').addEventListener('reset',()=>{stopVoice();voiceStatus.textContent=''});
 </script></body></html>
